@@ -30,8 +30,8 @@ const handleSubmit = async (e) => {
 
   try {
     const res = await axios.post(
-      "http://localhost:5000/api/leads",
-      formData
+       "https://leaddesk-mini-9s72.onrender.com/api/leads",
+  formData
     );
 
     alert("Lead Submitted Successfully!");
@@ -45,9 +45,12 @@ const handleSubmit = async (e) => {
       message: "",
     });
   } catch (error) {
-    console.error(error);
-    alert("Something went wrong!");
-  }
+  console.error("Full Error:", error);
+  console.error("Response:", error.response);
+  console.error("Data:", error.response?.data);
+
+  alert(error.response?.data?.message || error.message);
+}
 };
   return (
     <motion.div
